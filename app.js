@@ -12,13 +12,16 @@ const Car = require("./model/car");
 const Query = require("./model/query");
 
 mongoose
-  .connect(process.env.MONGODB_URI)
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("Connected to MongoDB"))
   .catch((err) => console.error("MongoDB connection error:", err));
 
 app.set("view engine", "ejs");
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static("public"));
+
+app.use('/stylesheets', express.static('stylesheets'));
+app.use('/images', express.static('images'));
 
 app.use(
   require("express-session")({
@@ -183,4 +186,7 @@ app.get("/:companyName/:route", (req, res) => {
 });
 
 // -------------------- Server --------------------
-app.listen(3000, () => console.log("Server started at 3000"));
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => console.log(`Server started at ${PORT}`));
+
